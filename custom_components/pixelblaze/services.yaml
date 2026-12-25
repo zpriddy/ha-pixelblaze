@@ -1,0 +1,33 @@
+set_variables:
+  target:
+    entity:
+      integration: pixelblaze
+      domain: light
+  fields:
+    variables:
+      required: true
+      example: '{"speed": 0.4}'
+      selector:
+        object:
+
+get_variables:
+  target:
+    entity:
+      integration: pixelblaze
+      domain: light
+
+set_controls:
+  target:
+    entity:
+      integration: pixelblaze
+      domain: light
+  fields:
+    controls:
+      required: true
+      example: '{"sliderSpeed": 0.4, "hsvPickerColor": [0.6, 1, 1]}'
+      selector:
+        object:
+    save:
+      default: false
+      selector:
+        boolean:

@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "button": {
+      "next_pattern": { "default": "mdi:skip-next" },
+      "trigger": { "default": "mdi:gesture-tap-button" }
+    },
+    "light": {
+      "main": { "default": "mdi:led-strip-variant" },
+      "color": { "default": "mdi:palette" }
+    },
+    "number": {
+      "brightness_limit": { "default": "mdi:brightness-percent" },
+      "crossfade": { "default": "mdi:transition" },
+      "input_number": { "default": "mdi:numeric" },
+      "shuffle_time": { "default": "mdi:timer-outline" },
+      "slider": { "default": "mdi:tune-variant" }
+    },
+    "select": {
+      "pattern": { "default": "mdi:creation" },
+      "sequencer_mode": { "default": "mdi:shuffle-variant" }
+    },
+    "sensor": { "fps": { "default": "mdi:speedometer" } },
+    "switch": {
+      "sequencer": { "default": "mdi:play-pause" },
+      "toggle": { "default": "mdi:toggle-switch-variant" }
+    }
+  },
+  "services": {
+    "get_variables": { "service": "mdi:variable" },
+    "set_controls": { "service": "mdi:tune-variant" },
+    "set_variables": { "service": "mdi:variable" }
+  }
+}

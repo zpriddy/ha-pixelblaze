@@ -1,0 +1,72 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Pick a Pixelblaze that was found on your network, or type its address.",
+        "data": { "host": "Address" },
+        "data_description": { "host": "For example 192.168.1.50. It is the address you open the Pixelblaze editor with." }
+      },
+      "reconfigure": {
+        "data": { "host": "Address" },
+        "data_description": { "host": "The new address of this Pixelblaze." }
+      },
+      "confirm": { "description": "Do you want to add {name} ({host})?" }
+    },
+    "error": { "cannot_connect": "No Pixelblaze answered at that address. Check that it is powered on and connected to your Wi-Fi." },
+    "abort": {
+      "already_configured": "This Pixelblaze is already added.",
+      "cannot_connect": "The Pixelblaze did not answer.",
+      "reconfigure_successful": "The address was changed.",
+      "wrong_device": "A different Pixelblaze answered at that address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "pattern_controls": "Add pattern controls as entities" },
+        "data_description": { "pattern_controls": "Adds the sliders, color pickers, toggles, number inputs and triggers of each pattern the first time it runs. Turn this off if shuffling through many patterns adds too many entities." }
+      }
+    }
+  },
+  "entity": {
+    "button": { "next_pattern": { "name": "Next pattern" } },
+    "number": {
+      "brightness_limit": { "name": "Brightness limit" },
+      "crossfade": { "name": "Crossfade" },
+      "shuffle_time": { "name": "Shuffle time" }
+    },
+    "select": {
+      "pattern": { "name": "Pattern" },
+      "sequencer_mode": {
+        "name": "Sequencer mode",
+        "state": { "off": "Off", "shuffle": "Shuffle all", "playlist": "Playlist" }
+      }
+    },
+    "sensor": { "fps": { "name": "Frame rate" } },
+    "switch": { "sequencer": { "name": "Sequencer" } }
+  },
+  "exceptions": {
+    "command_failed": { "message": "The Pixelblaze did not accept the change: {error}" },
+    "unknown_pattern": { "message": "There is no pattern named {pattern} on this Pixelblaze." }
+  },
+  "services": {
+    "set_variables": {
+      "name": "Set pattern variables",
+      "description": "Sets exported variables of the running pattern. They reset when the pattern restarts.",
+      "fields": { "variables": { "name": "Variables", "description": "Names and values. A value is a number or a list of numbers." } }
+    },
+    "get_variables": {
+      "name": "Get pattern variables",
+      "description": "Returns the exported variables of the running pattern."
+    },
+    "set_controls": {
+      "name": "Set pattern controls",
+      "description": "Sets several controls of the running pattern at once.",
+      "fields": {
+        "controls": { "name": "Controls", "description": "Names as written in the pattern code, such as sliderSpeed, and raw values from 0 to 1." },
+        "save": { "name": "Save", "description": "Keep the values when the pattern is started again. Avoid this in automations that run often, because it wears the flash memory." }
+      }
+    }
+  }
+}
